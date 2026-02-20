@@ -1,19 +1,13 @@
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
-<!-- * * * * * * * to get started with your project! * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<div id="vault-os">
+  <div class="desktop">
+    <vault-system-icon [application]="VSCODE" vaultCdkDragBoundary=".desktop" (doubleClick)="openApp(VSCODE)" />
+    <vault-system-icon [application]="DISCORD" vaultCdkDragBoundary=".desktop" (doubleClick)="openApp(DISCORD)" />
 
-<div class="test">
 
-  <vault-fieldset legend="test">
-    <vault-spinner />
-    <vault-button vaultHoverBorder>Coucou</vault-button>
 
-  </vault-fieldset>
-
-  <router-outlet />
+    @for (application of desktopOpenApplications(); track $index) {
+    <vault-system-window [application]="application" (close)="closeApp(application)"></vault-system-window>
+    }
+  </div>
+  <vault-taskbar [items]="taskbarItems()" />
 </div>
