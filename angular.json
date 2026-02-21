@@ -23,7 +23,13 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "node_modules/vault-lib/src/assets/",
+                "output": ""
+              },
+              {
+                "glob": "*/**",
+                "input": "public",
+                "output": ""
               }
             ],
             "styles": [
@@ -75,6 +81,11 @@
             "tsConfig": "tsconfig.spec.json",
             "inlineStyleLanguage": "scss",
             "assets": [
+              {
+                "glob": "**/*",
+                "input": "node_modules/src/vault-lib",
+                "output": "assets"
+              },
               {
                 "glob": "**/*",
                 "input": "public"

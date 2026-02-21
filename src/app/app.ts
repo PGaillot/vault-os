@@ -1,5 +1,16 @@
-import { Component, computed, effect, Signal, signal, WritableSignal } from '@angular/core';
-import { Taskbar, SystemIcon, VaultApplication, TaskbarItem, SystemWindow } from 'vault-lib';
+import { HttpClient } from '@angular/common/http';
+import { Component, computed, effect, inject, Signal, signal, WritableSignal } from '@angular/core';
+import {
+  Taskbar,
+  SystemIcon,
+  VaultApplication,
+  TaskbarItem,
+  SystemWindow,
+  Spinner,
+  VaultFolder,
+  VaultFile,
+} from 'vault-lib';
+import { SystemService } from './services/system-service';
 
 @Component({
   selector: 'app-root',
@@ -9,43 +20,42 @@ import { Taskbar, SystemIcon, VaultApplication, TaskbarItem, SystemWindow } from
 })
 export class App {
   protected readonly title = signal('vault-os');
-
-  desktopOpenApplications: WritableSignal<VaultApplication[]> = signal([]);
+  private readonly systemService: SystemService = inject(SystemService);
+  desktopOpenApplications: WritableSignal<(VaultFolder | VaultFile)[]> = signal([]);
+  desktopConfig = signal<VaultFolder>(this.systemService.desktop);
 
   taskbarItems: Signal<TaskbarItem[]> = computed<TaskbarItem[]>(() =>
-    this.desktopOpenApplications().map((application: VaultApplication) => ({
-      application: application,
+    this.desktopOpenApplications().map((element: VaultFolder | VaultFile, index: number) => ({
+      application:
+        element.type === 'application'
+          ? element.appliaction
+          : { name: element.name, id: element.name + '-' + index, icon: 'folder' },
     })),
   );
 
-  VSCODE: VaultApplication = {
-    name: 'VsCode',
-    icon: 'vsCode',
-    id: 'INIT-ID',
-  };
-
-  DISCORD: VaultApplication = {
-    name: 'Discord',
-    icon: 'discord',
-    id: 'INIT-ID',
-  };
-
-  openApp(application: VaultApplication): void {
+  openElement(element: VaultFolder | VaultFile): void {
     this.desktopOpenApplications.update(() => [
       ...this.desktopOpenApplications(),
-      { ...application, id: 'vsCode-' + this.desktopOpenApplications().length },
+      { ...element, id: 'application-' + this.desktopOpenApplications().length },
     ]);
   }
 
-  closeApp(application: VaultApplication): void {
+  closeApp(element: VaultFolder | VaultFile): void {
     this.desktopOpenApplications.update(() =>
-      this.desktopOpenApplications().filter((app: VaultApplication) => app.id !== application.id),
+      this.desktopOpenApplications().filter(
+        (el: VaultFolder | VaultFile) => JSON.stringify(element) !== JSON.stringify(el),
+      ),
     );
+  }
+
+  getVaultAppplication(element: VaultFolder | VaultFile, index?: number): VaultApplication {
+    if (element.type === 'application') return element.appliaction;
+    return { name: element.name, id: element.name + index, icon: 'folder' };
   }
 
   constructor() {
     effect(() => {
-      console.log(this.taskbarItems());
+      console.log(this.desktopConfig());
     });
   }
 }
