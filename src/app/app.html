@@ -1,16 +1,14 @@
-<div class="old-screen">
-  <div id="vault-os">
-    <div class="desktop">
-      @for(content of desktopConfig().content; track $index){
-      <vault-system-icon [element]="content" vaultCdkDragBoundary=".desktop" (doubleClick)="openElement(content)" />
-      }
+<div id="vault-os">
+  <div class="desktop">
+    @for(content of desktopConfig().content; track $index){
+    <vault-system-icon [element]="content" vaultCdkDragBoundary=".desktop" (doubleClick)="openElement(content)" />
+    }
 
-      @for (element of desktopOpenApplications(); track $index) {
-      @let isFolder = element.type === 'folder';
-      <vault-system-window [application]="getVaultAppplication(element)" (close)="closeApp(element)"
-        [content]="isFolder ? element.content : []"></vault-system-window>
-      }
-    </div>
-    <vault-taskbar [items]="taskbarItems()" />
+    @for (element of desktopOpenApplications(); track $index) {
+    @let isFolder = element.type === 'folder';
+    <vault-system-window [application]="getVaultAppplication(element)" (close)="closeApp(element)"
+      [content]="isFolder ? element.content : []"></vault-system-window>
+    }
   </div>
+  <vault-taskbar [items]="taskbarItems()" />
 </div>
